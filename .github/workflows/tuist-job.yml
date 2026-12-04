@@ -47,7 +47,7 @@ jobs:
     env:
       BENCH_SALT: ${{ inputs.salt || github.run_id }}
       SOURCE: ${{ github.workspace }}/src
-      TUIST_CAS_ACCOUNT: cache-benchmark
+      TUIST_CAS_ACCOUNT: tuist
       TUIST_CAS_PROJECT: cache-benchmark
       CLI_VERSION: ${{ inputs.cli_version }}
       CLI_SHA256: ${{ inputs.cli_sha256 }}
@@ -88,7 +88,7 @@ jobs:
           xcodebuild -resolvePackageDependencies -project Snapzy.xcodeproj -scheme Snapzy -clonedSourcePackagesDirPath "$PACKAGES" > "$BENCH_OUT/resolve.log" 2>&1
           git status --porcelain > "$BENCH_OUT/source-status.txt"
           find . -name Package.resolved -exec shasum -a 256 {} \; > "$BENCH_OUT/package-pins.txt"
-          printf 'project = "cache-benchmark/cache-benchmark"\n' > tuist.toml
+          printf 'project = "tuist/cache-benchmark"\n' > tuist.toml
           curl --fail --silent --show-error --location "https://github.com/tuist/tuist/releases/download/$CLI_VERSION/tuist.zip" -o "$RUNNER_TEMP/tuist.zip"
           echo "$CLI_SHA256  $RUNNER_TEMP/tuist.zip" | shasum -a 256 --check
           unzip -q "$RUNNER_TEMP/tuist.zip" -d "$RUNNER_TEMP/tuist-cli"

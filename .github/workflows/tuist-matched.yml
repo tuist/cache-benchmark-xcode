@@ -31,7 +31,7 @@ jobs:
       BENCH_PROFILE_CPU: ${{ inputs.profile && 'true' || 'false' }}
       BENCH_WORKER_COMPARISON: ${{ inputs.worker_comparison && 'true' || 'false' }}
       BENCH_PROFILE_STACKS: ${{ inputs.worker_comparison && 'false' || 'true' }}
-      TUIST_CAS_ACCOUNT: cache-benchmark
+      TUIST_CAS_ACCOUNT: tuist
       TUIST_CAS_PROJECT: cache-benchmark
     steps:
       - uses: actions/checkout@v5
@@ -67,7 +67,7 @@ jobs:
           grep -Fx 'Xcode 27.2' "$RUNNER_TEMP/results/xcode.txt"
           { uname -a; sw_vers; sysctl -n hw.ncpu hw.memsize; } > "$RUNNER_TEMP/results/environment.txt"
           xcodebuild -resolvePackageDependencies -project src/Snapzy.xcodeproj -scheme Snapzy -clonedSourcePackagesDirPath "$RUNNER_TEMP/benchmark-packages" > "$RUNNER_TEMP/results/resolve.log" 2>&1
-          printf 'project = "cache-benchmark/cache-benchmark"\n' > src/tuist.toml
+          printf 'project = "tuist/cache-benchmark"\n' > src/tuist.toml
           curl -fsSL https://github.com/tuist/tuist/releases/download/4.218.2/tuist.zip -o "$RUNNER_TEMP/tuist.zip"
           echo "3d1c06e7e5a393b73926702b6b6745c5b73adc8d41dd4efe1926e6a03cbd3332  $RUNNER_TEMP/tuist.zip" | shasum -a 256 --check
           unzip -q "$RUNNER_TEMP/tuist.zip" -d "$RUNNER_TEMP/tuist-cli"
